@@ -69,7 +69,7 @@ export const Asaid: React.FC<Props> = ({ onClose: onClose }) => {
       <div className={styles.actionsIconMenu}>
         <Link to="/favorites" className={styles.icon} aria-label="Favorites">
           <img
-            src="/img/favorites.svg"
+            src="./img/favorites.svg"
             className={styles.iconImgFavorites}
             alt="Favourites"
             onClick={onClose}
