@@ -238,7 +238,7 @@ export const ProductDetailsPage = () => {
             >
               <img
                 src={
-                  isProductFavorite ? '/img/filled.svg' : '/img/favorites.svg'
+                  isProductFavorite ? './img/filled.svg' : './img/favorites.svg'
                 }
                 className={styles.iconImgFavorites}
                 alt="Favourites"

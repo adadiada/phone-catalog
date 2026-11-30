@@ -2,7 +2,7 @@ import { Link, NavLink } from 'react-router-dom';
 import styles from './Asaid.module.scss';
 import '../../mixin.scss';
 import { MenuContext } from '../../context/MenuContext';
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import cn from 'classnames';
 
 type Props = {
@@ -18,6 +18,15 @@ const links = [
 
 export const Asaid: React.FC<Props> = ({ onClose: onClose }) => {
   const menuContext = useContext(MenuContext);
+  const isOpen = menuContext?.isMenuOpen ?? false;
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
   if (!menuContext) {
     return null;

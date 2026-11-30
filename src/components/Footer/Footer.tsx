@@ -20,7 +20,12 @@ export const Footer = () => {
           </a>
         </div>
         <div className={styles.footerNavUl}>
-          <a href="https://github.com/adadiada" className={styles.footerA}>
+          <a
+            href="https://github.com/adadiada"
+            className={styles.footerA}
+            target="_blank"
+            rel="noreferrer"
+          >
             GITHUB
           </a>
 
