@@ -19,8 +19,8 @@ export const Favorites: React.FC = () => {
     <section className={styles.container}>
       <Link to="/" className={styles.home}>
         <button className={styles.homeButton}>
-          <img src="/img/home.svg" alt="home" className={styles.homeImg} />
-          <img src="/img/arrow.svg" alt="arrow" className={styles.arrow} />
+          <img src="./img/home.svg" alt="home" className={styles.homeImg} />
+          <img src="./img/arrow.svg" alt="arrow" className={styles.arrow} />
           <span className={styles.homeGoTo}>Favorites</span>
         </button>
       </Link>

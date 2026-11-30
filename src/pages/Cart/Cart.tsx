@@ -3,13 +3,8 @@ import { Link } from 'react-router-dom';
 import styles from './Cart.module.scss';
 import { useCart } from '../../context/CartContext';
 import { useState } from 'react';
-import { Products } from '../../types/Alltypes';
 
-type Props = {
-  product: Products;
-};
-
-export const Cart: React.FC<Props> = ({ product }) => {
+export const Cart = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { cart, removeFromCart, updateQuantity, totalQuantity, clearCart } =
     useCart();
@@ -36,13 +31,13 @@ export const Cart: React.FC<Props> = ({ product }) => {
     return (
       <div className={styles.containerEmpty}>
         <img
-          src="/img/cart-is-empty.png"
+          src="./img/cart-is-empty.png"
           alt="empty"
           className={styles.emptyImg}
         />
         <p className={styles.emptyText}>Your cart is empty</p>
         <Link to="/" className={styles.backHome}>
-          Back to home
+          BACK TO HOME
         </Link>
       </div>
     );

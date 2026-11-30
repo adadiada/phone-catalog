@@ -283,10 +283,20 @@ z-index: 1000;
 .emptyText{
   display: flex;
   align-items: center;
+  padding: 10px;
+  font-size: 35px;
 }
 
 .backHome{
   color: #313237;
+  text-decoration: none;
+  padding: 10px;
+  font-size: 30px;
+  font-weight: 700;
+   align-items: center;
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .modal {
