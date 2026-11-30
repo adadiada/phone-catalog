@@ -174,12 +174,15 @@
     object-fit: contain;
   }
 
-.cartName {
+.productIdCartName {
   font-weight: 600;
   font-size: 14px;
   line-height: 21px;
   color: #313237;
-
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .cardGroup {
@@ -203,6 +206,10 @@ height: 32px;
 width: 32px;
 background: none;
 border: 1px solid #E2E6E9;
+  &:hover {
+      box-shadow: 0 3px 13px rgba(23, 32, 49, 0.4);
+    }
+
 }
 
 .cardPriceHot{
@@ -231,8 +238,8 @@ width: 100%;
 .cardTotalFor {
   font-weight: 500;
   font-size: 14px;
-    line-height: 21px;
-    color: #89939A;
+  line-height: 21px;
+  color: #89939A;
 }
 
 .checkOut {
@@ -261,11 +268,11 @@ font-size: 14px;
 .containerEmpty {
 box-sizing: border-box;
 margin: 32px;
-    position: fixed;
-      top: 30%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1000;
+position: fixed;
+top: 30%;
+left: 50%;
+transform: translate(-50%, -50%);
+z-index: 1000;
 }
 
 .emptyImg {
@@ -289,7 +296,7 @@ margin: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px; // отступы от краёв экрана на мобильных
+  padding: 16px;
   background-color: rgba(49, 50, 55, 0.5);
 }
 

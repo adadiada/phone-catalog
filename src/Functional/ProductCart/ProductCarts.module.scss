@@ -38,7 +38,9 @@
 .productIdCartName{
   margin: 24px 0 8px;
   text-decoration: none;
-
+&:hover .productCartName {
+    text-decoration: underline;
+  }
 }
 
 .productCartName {
@@ -47,8 +49,10 @@
   font-size: 14px;
   color: #313237;
   line-height: 21px;
+  &:hover {
+      text-decoration: underline;
+    }
 }
-
 
 .cardPriceGoup {
   display: flex;

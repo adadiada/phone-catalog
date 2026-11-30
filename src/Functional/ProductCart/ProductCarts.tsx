@@ -45,7 +45,7 @@ export const ProductCarts: React.FC<Props> = ({ product, isNew }) => {
       </Link>
 
       <Link to={`/${category}/${itemId}`} className={styles.productIdCartName}>
-        <h2 className={styles.productCartName}>{name}</h2>
+        <h3 className={styles.productCartName}>{name}</h3>
       </Link>
 
       <div className={styles.cardPriceGoup}>

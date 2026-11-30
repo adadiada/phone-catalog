@@ -3,8 +3,13 @@ import { Link } from 'react-router-dom';
 import styles from './Cart.module.scss';
 import { useCart } from '../../context/CartContext';
 import { useState } from 'react';
+import { Products } from '../../types/Alltypes';
 
-export const Cart = () => {
+type Props = {
+  product: Products;
+};
+
+export const Cart: React.FC<Props> = ({ product }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { cart, removeFromCart, updateQuantity, totalQuantity, clearCart } =
     useCart();
@@ -56,61 +61,82 @@ export const Cart = () => {
       <div className={styles.gridContainer}>
         <div className={styles.gridCartBlock}>
           <div className={styles.cartItem}>
-            {cart.map(item => (
-              <article key={item.product.itemId} className={styles.cartBlock}>
-                <div className={styles.cartWithOutPrice}>
-                  <button
-                    type="button"
-                    className={styles.buttonClose}
-                    onClick={() => removeFromCart(item.product)}
-                  >
-                    <img
-                      className={styles.imgClose}
-                      src="./img/union.svg"
-                      alt="close"
-                    />
-                  </button>
-                  <img
-                    className={styles.imgCartBlock}
-                    src={item.product.image}
-                    alt={item.product.name}
-                  />
-                  <div className={styles.cartNameBlock}>
-                    <h3 className={styles.cartName}>{item.product.name}</h3>
-                  </div>
-                </div>
+            {cart.map(item => {
+              // eslint-disable-next-line @typescript-eslint/no-shadow
+              const product = item.product;
 
-                <div className={styles.cardGroup}>
-                  <div className={styles.cardButtonGroup}>
+              if (!product) {
+                return null;
+              }
+
+              const { category, itemId, image, name } = product;
+
+              return (
+                <article key={item.product.itemId} className={styles.cartBlock}>
+                  <div className={styles.cartWithOutPrice}>
                     <button
                       type="button"
-                      className={styles.buttonMinus}
-                      onClick={() =>
-                        updateQuantity(item.product, item.quantity - 1)
-                      }
+                      className={styles.buttonClose}
+                      onClick={() => removeFromCart(item.product)}
                     >
-                      -
+                      <img
+                        className={styles.imgClose}
+                        src="./img/union.svg"
+                        alt="close"
+                      />
                     </button>
-                    <span>{item.quantity}</span>
-                    <button
-                      type="button"
-                      className={styles.buttonPlus}
-                      onClick={() =>
-                        updateQuantity(item.product, item.quantity + 1)
-                      }
+                    <Link
+                      to={`/${category}/${itemId}`}
+                      className={styles.productCart}
                     >
-                      +
-                    </button>
+                      <img
+                        className={styles.imgCartBlock}
+                        src={image}
+                        alt={name}
+                      />
+                    </Link>
+                    <div className={styles.cartNameBlock}>
+                      <Link
+                        to={`/${category}/${itemId}`}
+                        className={styles.productIdCartName}
+                      >
+                        <h3 className={styles.productCartName}>{name}</h3>
+                      </Link>
+                    </div>
                   </div>
 
-                  <div className={styles.cardPriceGoup}>
-                    <span className={styles.cardPriceHot}>
-                      ${item.product.price}
-                    </span>
+                  <div className={styles.cardGroup}>
+                    <div className={styles.cardButtonGroup}>
+                      <button
+                        type="button"
+                        className={styles.buttonMinus}
+                        onClick={() =>
+                          updateQuantity(item.product, item.quantity - 1)
+                        }
+                      >
+                        -
+                      </button>
+                      <span>{item.quantity}</span>
+                      <button
+                        type="button"
+                        className={styles.buttonPlus}
+                        onClick={() =>
+                          updateQuantity(item.product, item.quantity + 1)
+                        }
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <div className={styles.cardPriceGoup}>
+                      <span className={styles.cardPriceHot}>
+                        ${item.product.price}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
 
