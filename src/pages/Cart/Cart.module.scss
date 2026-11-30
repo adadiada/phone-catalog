@@ -253,6 +253,9 @@ font-size: 14px;
     height: 48px;
     width: 240px;
   }
+     &:hover {
+       box-shadow: 0 3px 13px rgba(23, 32, 49, 0.4);
+     }
 }
 
 .containerEmpty {
@@ -280,37 +283,70 @@ margin: 32px;
 }
 
 .modal {
-position: fixed;
-top: 50%;
-left: 50%;
-transform: translate(-50%, -50%);
-z-index: 1000;
-display: flex;
-opacity: 1;
-background-color: #fff;
-height: 200px;
-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-cursor: pointer;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px; // отступы от краёв экрана на мобильных
+  background-color: rgba(49, 50, 55, 0.5);
 }
 
-.modalContent{
+.modalContent {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
   padding: 24px;
-  cursor: pointer;
+  background-color: #fff;
+  border: 1px solid #e2e6e9;
+  text-align: center;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 700;
+    color: #313237;
+  }
 }
 
 .modalClear {
-  color: grey;
-  font-weight: 7px;
-  padding: 16px 0 56px;
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #89939a;
 }
 
 .modalButton {
-display: flex;
-justify-content: flex-end;
-gap: 16px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
 }
 
-.modalCancel {
-  display: flex;
-  justify-content: space-between;
+.modalCancel,
+.modalClearCart {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #313237;
+  color: #fff;
+
+  &:hover {
+    box-shadow: 0 3px 13px rgba(23, 32, 49, 0.4);
+  }
 }
+

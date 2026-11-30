@@ -47,8 +47,8 @@ export const Cart = () => {
     <section className={styles.container}>
       <Link to="/" className={styles.home}>
         <button className={styles.homeButton}>
-          <img src="/img/home.svg" alt="home" className={styles.homeImg} />
-          <img src="/img/arrow.svg" alt="arrow" className={styles.arrow} />
+          <img src="./img/home.svg" alt="home" className={styles.homeImg} />
+          <img src="./img/arrow.svg" alt="arrow" className={styles.arrow} />
           <span className={styles.homeGoTo}>Back</span>
         </button>
       </Link>
@@ -137,7 +137,12 @@ export const Cart = () => {
                 <button className={styles.modalCancel} onClick={handleCancel}>
                   Cancel
                 </button>
-                <button onClick={handleClearCart}>Clear Cart</button>
+                <button
+                  className={styles.modalClearCart}
+                  onClick={handleClearCart}
+                >
+                  Clear Cart
+                </button>
               </div>
             </div>
           </div>
